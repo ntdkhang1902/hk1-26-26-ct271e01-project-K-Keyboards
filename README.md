@@ -18,26 +18,8 @@ php artisan serve
 Mở http://localhost:8000. Không cần `npm` – CSS/JS nằm sẵn trong `public/css/app.css`, `public/js/app.js`
 (Bootstrap, Bootstrap Icons, Chart.js nạp qua CDN).
 
-### Dùng MySQL / PostgreSQL
 
-Sửa `.env`, ví dụ PostgreSQL:
-
-```dotenv
-DB_CONNECTION=pgsql
-DB_HOST=127.0.0.1
-DB_PORT=5432
-DB_DATABASE=taydo_keyboards
-DB_USERNAME=postgres
-DB_PASSWORD=secret
-```
-
-### SSE (thời gian thực) và `php artisan serve`
-
-`php artisan serve` chỉ xử lý **một request mỗi lúc**, nên một kết nối SSE giữ lâu sẽ làm treo các trang khác.
-Khi chạy dev hãy đặt `SSE_HOLD_SECONDS=0`: máy chủ trả sự kiện rồi đóng ngay, trình duyệt tự kết nối lại sau 3 giây.
-Khi triển khai Nginx + PHP-FPM, đặt `SSE_HOLD_SECONDS=20` để giữ kết nối (đã có header `X-Accel-Buffering: no`).
-
-## Tài khoản mẫu
+### Tài khoản mẫu
 
 | Vai trò | Email | Mật khẩu |
 |---|---|---|
@@ -46,16 +28,8 @@ Khi triển khai Nginx + PHP-FPM, đặt `SSE_HOLD_SECONDS=20` để giữ kết
 
 Seeder sinh 6 hãng (Keychron, Akko, Aula, Lingbao, Leopold, Razer), 4 danh mục, 39 bàn phím (~100 phiên bản), 4 banner, 70 đơn hàng mẫu trải đều 4 tháng để có số liệu thống kê.
 
-## Banner trang chủ (thay đổi được)
 
-Trang chủ có banner trượt 4 ảnh (tự chạy 5 giây/ảnh, vuốt được trên điện thoại, nút trước/sau, thanh tiến trình).
-Quản lý tại **Admin › Banner trang chủ** (`/admin/banners`):
-
-- Thêm / sửa / xóa banner, **đổi ảnh** (JPG, PNG, WEBP ≤ 2 MB, khuyến nghị 1600 × 600 px, chữ nằm bên trái).
-- Sửa tiêu đề, mô tả, chữ trên nút, liên kết; bật/tắt; đổi thứ tự bằng nút ▲ ▼.
-- Ảnh mặc định nằm ở `public/images/banners/`, ảnh upload lưu ở `storage/app/public/banners/` với tên ngẫu nhiên.
-
-## Chức năng chính
+#### Chức năng chính
 
 - **Khách**: đăng ký / đăng nhập / quên mật khẩu (email ghi ra `storage/logs/laravel.log` khi `MAIL_MAILER=log`),
   trang cá nhân, tìm kiếm + lọc kết hợp (hãng, danh mục, layout, khoảng giá, khuyến mãi, còn hàng), phân trang 12 sp
