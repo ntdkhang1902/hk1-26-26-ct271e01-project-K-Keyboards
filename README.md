@@ -4,21 +4,6 @@ K Keyboards là website thương mại điện tử chuyên doanh các dòng bà
 **K Keyboards** – Laravel 13 · PHP 8.x · Blade + Bootstrap 5.3 · SQLite / MySQL / PostgreSQL.
 Đặc tả chi tiết: [YEU_CAU_WEBSITE_BAN_PHIM_CO.md](YEU_CAU_WEBSITE_BAN_PHIM_CO.md).
 
-## Cài đặt nhanh
-
-```bash
-composer install
-cp .env.example .env          # mặc định dùng SQLite (database/database.sqlite)
-php artisan key:generate
-php artisan storage:link      # để hiển thị ảnh upload (banner, sản phẩm)
-php artisan migrate:fresh --seed
-php artisan serve
-```
-
-Mở http://localhost:8000. Không cần `npm` – CSS/JS nằm sẵn trong `public/css/app.css`, `public/js/app.js`
-(Bootstrap, Bootstrap Icons, Chart.js nạp qua CDN).
-
-
 ### Tài khoản mẫu
 
 | Vai trò | Email | Mật khẩu |
